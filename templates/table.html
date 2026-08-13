@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Students
+{% endblock %}
+
+{% block content %}
+
+<h1>Students</h1>
+
+{% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+        {% for message in messages %}
+                
+            <p>{{message}}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <table>
+    
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Edit</th>
+            <th>Delete</th>
+
+        </tr>
+        {% for student in students %}
+            <tr>  
+                <td>{{student.id}}</td>
+                <td>{{student.name}}</td>
+                <td>{{student["age"]}}</td>
+                <td>
+                    <button><a href="/edit/{{student.id}}">Edit</a></button>                   
+                </td>
+                <td>
+                    <button><a href="/delete/{{student.id}}">Delete</a></button>
+                </td>             
+            </tr>
+        {% endfor %}
+        
+    </table>
+
+<a href="{{ url_for('add') }}">
+    Add New Student
+</a>
+
+{% endblock %}
