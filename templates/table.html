@@ -7,17 +7,22 @@
 
 {% block content %}
 
-<h1>Students</h1>
+<div class="page-header">
+    <h1>Students</h1>
+    <p>Manage all registered students</p>
+</div>
 
 {% with messages = get_flashed_messages() %}
 
     {% if messages %}
         {% for message in messages %}
-                
-            <p>{{message}}</p>
+            <div class="flash-message">
+                {{message}}
+            </div>
         {% endfor %}
     {% endif %}
 {% endwith %}
+
 
     <table>
     
@@ -32,20 +37,24 @@
         {% for student in students %}
             <tr>  
                 <td>{{student.id}}</td>
-                <td>{{student.name}}</td>
+
+                <td class="student-name">
+                    {{student.name}}
+                </td>
                 <td>{{student["age"]}}</td>
-                <td>
-                    <button><a href="/edit/{{student.id}}">Edit</a></button>                   
+
+                <td class="actions">
+                    <a href="/edit/{{student.id}}" class="btn btn-edit">Edit</a>                 
                 </td>
                 <td>
-                    <button><a href="/delete/{{student.id}}">Delete</a></button>
+                    <a href="/delete/{{student.id}}" class="btn btn-delete">Delete</a>
                 </td>             
             </tr>
         {% endfor %}
         
     </table>
 
-<a href="{{ url_for('add') }}">
+<a href="{{ url_for('add') }}" class="btn btn-edit">
     Add New Student
 </a>
 

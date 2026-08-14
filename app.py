@@ -48,31 +48,16 @@ def add():
         
         add_student(name,age)
 
-        # cursor.execute("INSERT INTO students (name, age) VALUES (?, ?)",
-        #             (name,age)
-        # )
-        # conn.commit()
-        # conn.close()
         flash("student added succesfully")
 
         return redirect(url_for("show"))
 
 @app.route("/show",methods=['GET','POST'])
 def show():
-
-    "upating the value"
-    # cursor.execute("UPDATE students set age = 21 WHERE id = 3")
-    # cursor.execute("UPDATE students set name = 'Soham Kadu' WHERE name = 'Soham'")
-    
-    
-    "Deleting the value"
-    # cursor.execute("DELETE FROM students WHERE name = 'Samarth'")
-    '''If you write: DELETE FROM students; with no WHERE clause, every row in the table is deleted.'''
-    # conn.commit()
-
-    
+  
     students = get_all_students()
     return render_template("table.html", students = students)
+
 
 @app.route('/edit/<int:id>',methods=['GET','POST'])
 def edit_student(id):
@@ -99,7 +84,7 @@ def remove_student(id):
     if request.method == "GET":
         delete_student(id)
 
-        flash("Value removed")
+        flash("student removed rucessfully")
         return redirect(url_for("show"))
 
 create_table()

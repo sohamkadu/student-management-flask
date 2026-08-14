@@ -7,13 +7,29 @@ Edit Student
 
 {% block content %}
 
+<div class="page-header">
     <h1>Edit Student</h1>
+    <p>Update the student's information</p>
+</div>
+
+<div class="form-card">
 
     <form action="{{url_for('edit_student', id = student.id )}}" method="post">
-        name: <input type="text" name="updated_name" value="{{student.name}}">
-        Age: <input type="number" name="updated_age" value="{{student.age}}">
+        <label for="names"> Name </label>
+        <input type="text" name="updated_name"  id="names" value="{{student.name}}">
 
-        <button>Update Value</button>
+        <label for="age_label"> Age </label> 
+        <input type="number" name="updated_age" id="age_label" value="{{student.age}}">
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Update Student</button>
+
+            <a href="{{ url_for('show') }}" class="btn btn-cancel">
+                Cancel
+            </a>
+        </div>
     </form>
+
+</div>
 
 {% endblock %}
