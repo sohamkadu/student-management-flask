@@ -18,12 +18,21 @@
             Student Management
         </div>
 
+        
         <div class="nav-links">
-
-                <a href="{{ url_for('show') }}">Students</a>
-            |
-                <a href="{{ url_for('add')}}">Add Student</a>
-       
+            {% if session.get("user_id") %}
+                    <a href="{{ url_for('show') }}">Students</a>
+                |
+                    <a href="{{ url_for('add') }}">Add Student</a>
+                |
+                    <a href="{{ url_for('profile') }}">Profile</a>
+                |
+                    <a href="{{ url_for('logout') }}"> Logout </a>
+            {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                |
+                    <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
         </div>
 
     </nav>

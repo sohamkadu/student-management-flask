@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+<h1>Login</h1>
+</div>
+
+{% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+        {% for message in messages %}
+            <div class="flash-message">
+                <p>{{ message }}</p>
+            </div>
+        {% endfor %}
+    
+        {% endif %}
+{% endwith  %}
+<div class="form-card">
+    <form action="{{ url_for('login') }}" method="post">
+
+        Username:
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        Password:
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit" class="btn btn-edit">
+            Login
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}
