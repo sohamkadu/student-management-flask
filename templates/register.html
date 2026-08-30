@@ -7,7 +7,7 @@ Register
 {% block content %}
 
 <h1>Register</h1>
-
+<div class="form-card">
 <form action="{{ url_for('register') }}" method="post">
 
     Username:
@@ -20,10 +20,11 @@ Register
 
     <br><br>
 
-    <button type="submit">
+    <button type="submit" class="btn btn-edit">
         Register
     </button>
 
 </form>
+</div>
 
 {% endblock %}

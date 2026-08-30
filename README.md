@@ -1,11 +1,18 @@
 # Student Management System
 
-A simple Student Management System built using Flask and SQLite.
+A Flask-based Student Management System with user authentication and CRUD functionality for managing student records.
+
+This project was built to practice Flask, SQLite, Jinja2, authentication, sessions, password hashing, CRUD operations, database organization, and Git/GitHub.
 
 This project allows users to add, view, edit, and delete student records. It was built to practice Flask routing, forms, Jinja2 templates, SQLite database operations, CRUD functionality, and template inheritance.
 
 ## Features
 
+- User registration
+- User login and logout
+- Password hashing using Werkzeug
+- Session-based authentication
+- Protected routes using a custom `login_required` decorator
 - Add new students
 - View all students
 - Edit student details
@@ -25,6 +32,9 @@ This project allows users to add, view, edit, and delete student records. It was
 - HTML
 - CSS
 - Jinja2
+- Werkzeug
+- Git
+- GitHub
 
 ## How to Run
 
@@ -74,6 +84,14 @@ http://127.0.0.1:5000
 
 ## Screenshots
 
+### Login
+
+![Login](screenshots/login.png)
+
+### Register
+
+![Register](screenshots/register.png)
+
 ### Add Student
 
 ![Add Student](screenshots/add-student.png)
@@ -114,6 +132,7 @@ While building this project, I learned how to:
 - Separate database functions from Flask routes
 - Create reusable database connection functions
 - Style Flask templates using CSS
+- Use Git and GitHub for version control
 
 ## Author
 
