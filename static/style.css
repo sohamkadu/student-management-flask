@@ -183,3 +183,15 @@ tbody tr:hover {
 .nav-links a:hover {
     color: white;
 }
+
+table {
+    counter-reset: rowNumber;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  /* Target the first cell of every body row and increment the counter */
+  table tbody tr td:first-child::before {
+    counter-increment: rowNumber;
+    content: counter(rowNumber);
+  }
