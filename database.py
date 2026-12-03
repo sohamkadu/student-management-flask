@@ -1,5 +1,8 @@
 import sqlite3
 
+
+
+
 def create_table():
     conn = get_connection()
     cursor = conn.cursor()
@@ -8,12 +11,15 @@ def create_table():
     CREATE TABLE IF NOT EXISTS students(
         id INTEGER PRIMARY KEY,
         name TEXT,
-        age INTEGER
+        age INTEGER,
+        user_id INTEGER
     )
     """)
 
     conn.commit()
     conn.close()
+
+
 
 def create_users_table():
     conn = get_user_connection()
@@ -149,5 +155,6 @@ def add_user_id_column():
 
     conn.commit()
     conn.close()
+
 
 

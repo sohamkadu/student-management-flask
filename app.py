@@ -12,13 +12,16 @@ from database import (
     add_register_user,
     get_user_by_username,
     get_user_by_id,
-    create_table
+    create_table,
+    add_user_id_column
 )
 import sqlite3
 
 app = Flask(__name__)
 
 app.secret_key = "my-secret-key"
+
+
 
 def login_required(function):
 
@@ -58,11 +61,14 @@ def add():
 @app.route("/show",methods=['GET','POST'])
 @login_required
 def show():
-
-    user_id = session.get("user_id")
+   
+        
+        user_id = session.get("user_id")
     
-    students = get_all_students(user_id)
-    return render_template("table.html", students = students)
+        students = get_all_students(user_id)
+        return render_template("table.html", students = students)
+    
+    
 
 
 @app.route('/edit/<int:id>',methods=['GET','POST'])
@@ -169,6 +175,7 @@ def logout():
 create_users_table()
 
 create_table()
+
 
 
 
